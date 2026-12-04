@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Figueiredo — Full-Stack & AI Builder</title>
+  <meta name="description" content="17-year-old full-stack & AI engineer in South Florida building PostgreSQL natural-language tooling, financial research platforms, and production AI workflows." />
+  <meta property="og:title" content="Rafael Figueiredo — Full-Stack & AI Builder" />
+  <meta property="og:description" content="Full-stack & AI engineer in South Florida. Built Gail AI (NL-to-SQL for PostgreSQL), Axorem (800+ equity analyses), and external API testing for Stability AI." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #121418;
+      --surface-hover: #171a20;
+      --border: #232730;
+      --border-strong: #323846;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-hover: #f4f5f7;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --text-dim: #6b7280;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.08);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    body {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 28px 20px 88px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 44px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 52px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.55rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero-sub strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--text);
+    }
+
+    .copy-feedback {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    /* Section Headings */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* Proof Strip */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .proof-val {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+
+    .proof-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Project Cards */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .project-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .project-links a {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    .project-desc {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--bg);
+    }
+
+    /* Experience Timeline */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      padding-top: 2px;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .exp-org {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .exp-detail {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Stack Table */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .stack-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .stack-cat {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stack-items {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .exp-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      body {
+        padding: 20px 16px 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      rafael.figueiredo
+    </a>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="https://github.com/opencoastdigital-blip" target="_blank" rel="noopener">GitHub</a>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">Light</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="status-pill">Weston, FL (Miami Metro) · Async Part-Time Builder</div>
+    <h1>Rafael Figueiredo</h1>
+    <p class="hero-sub">
+      17-year-old full-stack &amp; AI engineer shipping <strong>PostgreSQL natural-language tooling</strong>, <strong>deterministic-plus-LLM financial research systems</strong>, and <strong>fast production web apps</strong>. Built Gail AI Assistant and Axorem (800+ analyses), tested the Stable Audio API with Stability AI, and speak native English &amp; Portuguese.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:rafaelkdfig@gmail.com">Email Me</a>
+      <button class="btn" id="copyEmailBtn" type="button">Copy rafaelkdfig@gmail.com</button>
+      <a class="btn" href="https://github.com/opencoastdigital-blip" target="_blank" rel="noopener">GitHub Repos ↗</a>
+      <span class="copy-feedback" id="copyFeedback">Copied!</span>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-val">800+ Analyses</div>
+        <div class="proof-label">Axorem AI equity research platform</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-val">Stability AI</div>
+        <div class="proof-label">External Stable Audio API product tester</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-val">7 Public Repos</div>
+        <div class="proof-label">Python, FastAPI, React, TypeScript, Postgres</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-val">EN / PT Native</div>
+        <div class="proof-label">South Florida · Cypress Bay '27</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects">
+    <div class="section-header">
+      <h2>Shipped Projects</h2>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="ai" type="button">AI &amp; Data</button>
+        <button class="filter-btn" data-filter="tools" type="button">Dev &amp; CLI Tools</button>
+        <button class="filter-btn" data-filter="web" type="button">Live Web</button>
+      </div>
+    </div>
+
+    <div class="projects-list">
+
+      <article class="project-card" data-category="ai">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">Gail — AI Database Assistant for PostgreSQL</h3>
+            <span class="badge">Flagship</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/opencoastdigital-blip/gail" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Connects to PostgreSQL databases and translates plain-English questions into verified SQL with automated schema introspection, <code>EXPLAIN ANALYZE</code> performance explanations, severity-ranked schema audits, engine-level read-only safety guardrails, CSV export, and an instant SQLite demo mode.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">React 19</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">OpenAI GPT-4o</span>
+          <span class="tag">Rich CLI</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="ai web">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">Axorem — AI Equity Research Platform</h3>
+            <span class="badge">800+ Analyses</span>
+          </div>
+          <div class="project-links">
+            <a href="https://adfyryvzwf.us-east-2.awsapprunner.com/" target="_blank" rel="noopener">Live App ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Full-stack equity research engine pairing deterministic financial calculations with LLM research memos. Includes side-by-side company comparisons, live market/macro ingestion, watchlists, alerts, technical-analysis context, and an interactive Learning Mode.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">AWS App Runner</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Financial APIs</span>
+          <span class="tag">Deterministic + LLM</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="ai web">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">Reddit Sentiment &amp; Theme Intelligence Dashboard</h3>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/opencoastdigital-blip/sentiment-dashboard" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Full-stack topic monitoring dashboard that ingests Reddit discussions via PRAW, scores sentiment (-1.0 to +1.0) and extracts recurring themes via OpenAI, persists historical queries in SQLite, and renders interactive timeline, distribution, and theme charts.
+        </p>
+        <div class="tags">
+          <span class="tag">React 18</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Recharts</span>
+          <span class="tag">SQLite</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="tools ai">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">schema-viz — PostgreSQL Schema Visualizer</h3>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/opencoastdigital-blip/schema-viz" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          CLI tool that introspects live PostgreSQL databases via <code>psycopg2</code> (or parses raw <code>.sql</code> dumps) to auto-generate color-coded Graphviz PNG/SVG entity-relationship diagrams and self-contained interactive <code>vis.js</code> HTML schema explorers.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">psycopg2</span>
+          <span class="tag">Graphviz</span>
+          <span class="tag">vis.js</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="ai tools">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">AI Stock Screener CLI</h3>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/opencoastdigital-blip/stock-screener" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Command-line equity screening and comparison engine fetching real-time fundamentals via <code>yfinance</code> with P/E, market-cap, sector, and volume filters, 1–10 AI valuation briefs, and a zero-API <code>--no-ai</code> fundamentals mode.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">yfinance</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Rich CLI</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="tools ai">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">Meeting Summarizer &amp; Batch Email Analyzer</h3>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/opencoastdigital-blip/meeting-summarizer" target="_blank" rel="noopener">Summarizer ↗</a>
+            <a href="https://github.com/opencoastdigital-blip/email-analyzer" target="_blank" rel="noopener">Analyzer ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Production CLI pipelines turning <code>.txt/.vtt/.srt</code> transcripts and <code>.eml/.mbox</code> archives into structured decisions, owners, due dates, sentiment, urgency scores, and batch JSON / Markdown / CSV reports.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">OpenAI API</span>
+          <span class="tag">Batch Pipelines</span>
+          <span class="tag">JSON / CSV Export</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="web">
+        <div class="project-top">
+          <div class="project-title-wrap">
+            <h3 class="project-title">Production Client &amp; Conversion Web Builds</h3>
+          </div>
+          <div class="project-links">
+            <a href="https://pepgenix.us" target="_blank" rel="noopener">Pepgenix ↗</a>
+            <a href="https://landscapingsdemo.web.app/" target="_blank" rel="noopener">Terranova ↗</a>
+            <a href="https://demos-3b3b5.web.app/" target="_blank" rel="noopener">Med Spa ↗</a>
+          </div>
+        </div>
+        <p class="project-desc">
+          Delivered paid end-to-end client web work through OpenCoast Digital — including scoping, build, revisions, and launch for Pepgenix — alongside fast, responsive conversion demos deployed on Firebase.
+        </p>
+        <div class="tags">
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Firebase Hosting</span>
+          <span class="tag">Conversion UX</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-header">
+      <h2>Experience &amp; Background</h2>
+    </div>
+
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-date">2026 – Present</div>
+        <div>
+          <div class="exp-role">External Product Tester · <span class="exp-org">Stability AI (Audio &amp; Music Product)</span></div>
+          <p class="exp-detail">Selected to test the Stable Audio API, evaluate enterprise audio-generation capabilities, and deliver technical product feedback directly to the product team.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Upcoming 2026</div>
+        <div>
+          <div class="exp-role">Incoming AI Strategy Intern · <span class="exp-org">eMerge Americas</span></div>
+          <p class="exp-detail">Secured upcoming AI strategy internship with Miami's flagship technology conference and startup ecosystem team.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2025 – Present</div>
+        <div>
+          <div class="exp-role">Founder &amp; Builder · <span class="exp-org">Axorem &amp; OpenCoast Digital</span></div>
+          <p class="exp-detail">Built and deployed Axorem (800+ equity analyses run) on AWS App Runner and delivered paid end-to-end client website builds including Pepgenix.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2026 – Present</div>
+        <div>
+          <div class="exp-role">Independent Researcher · <span class="exp-org">Behavioral Finance (Miami, FL)</span></div>
+          <p class="exp-detail">Designing an experimental study comparing student and adult decision-making under short-term earnings framing versus neutral financial disclosures.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="section-header">
+      <h2>Technical Stack</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-box">
+        <div class="stack-cat">Languages</div>
+        <div class="stack-items">Python, TypeScript, JavaScript, SQL, HTML/CSS</div>
+      </div>
+      <div class="stack-box">
+        <div class="stack-cat">Frameworks &amp; Data</div>
+        <div class="stack-items">FastAPI, React, Tailwind CSS, Node.js, PostgreSQL, SQLite, Recharts</div>
+      </div>
+      <div class="stack-box">
+        <div class="stack-cat">AI &amp; Infrastructure</div>
+        <div class="stack-items">OpenAI / Claude APIs, NL-to-SQL Guardrails, Deterministic + LLM Pipelines, AWS App Runner, Cloudflare Workers, Firebase, Docker</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Rafael Figueiredo · Weston, FL · Native English &amp; Portuguese</div>
+    <div class="footer-links">
+      <a href="mailto:rafaelkdfig@gmail.com">rafaelkdfig@gmail.com</a>
+      <a href="https://github.com/opencoastdigital-blip" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    // Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const cats = (card.dataset.category || '').split(' ');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy Email Button
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const feedback = document.getElementById('copyFeedback');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('rafaelkdfig@gmail.com');
+        feedback.classList.add('show');
+        setTimeout(() => feedback.classList.remove('show'), 1800);
+      } catch {
+        window.location.href = 'mailto:rafaelkdfig@gmail.com';
+      }
+    });
+
+    // Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        root.removeAttribute('data-theme');
+        themeToggle.textContent = 'Light';
+      } else {
+        root.setAttribute('data-theme', 'light');
+        themeToggle.textContent = 'Dark';
+      }
+    });
+  </script>
+</body>
+</html>
